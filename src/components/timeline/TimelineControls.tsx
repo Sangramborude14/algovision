@@ -1,5 +1,5 @@
 import React, { useEffect, useRef } from 'react';
-import { Play, Pause, SkipForward, SkipBack, RotateCcw, FastForward } from 'lucide-react';
+import { Play, Pause, SkipForward, SkipBack, RotateCcw } from 'lucide-react';
 import { useStore } from '../../store/useStore';
 
 export const TimelineControls: React.FC = () => {
@@ -18,7 +18,7 @@ export const TimelineControls: React.FC = () => {
     stepBackward
   } = useStore();
 
-  const playTimerRef = useRef<NodeJS.Timeout | null>(null);
+  const playTimerRef = useRef<ReturnType<typeof setInterval> | null>(null);
 
   // Auto-play steps loop
   useEffect(() => {

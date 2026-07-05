@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useStore } from '../../store/useStore';
-import { Search, Filter, BookOpen, Clock, Heart, Award, ArrowUpRight } from 'lucide-react';
-import { Problem } from '../../../server/src/db';
+import { Search, Heart, Award, ArrowUpRight } from 'lucide-react';
 
 export const ProblemBrowser: React.FC = () => {
   const { problems, setProblems, setActiveProblem } = useStore();

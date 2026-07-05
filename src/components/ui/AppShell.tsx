@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { useStore, ActivePage } from '../../store/useStore';
+import { useStore, type ActivePage } from '../../store/useStore';
 import { Home, Play, PenTool, History, Heart, Sun, Moon, Sidebar, Award } from 'lucide-react';
 import { ProblemBrowser } from '../../features/problems/ProblemBrowser';
 import { ProblemWorkspace } from '../../features/problems/ProblemWorkspace';

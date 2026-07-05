@@ -1,6 +1,6 @@
 import React from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { ExecutionStep } from '../../core/execution/types';
+import type { ExecutionStep } from '../../core/execution/types';
 
 interface ArrayRendererProps {
   step: ExecutionStep | null;

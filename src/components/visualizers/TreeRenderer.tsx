@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { ExecutionStep } from '../../core/execution/types';
+import React, { useState, useRef } from 'react';
+import type { ExecutionStep } from '../../core/execution/types';
 
 interface TreeRendererProps {
   step: ExecutionStep | null;

@@ -9,7 +9,7 @@ import { GraphRenderer } from '../../components/visualizers/GraphRenderer';
 import { DPRenderer } from '../../components/visualizers/DPRenderer';
 import { instrumentCode } from '../../core/execution/instrumenter';
 import { executeCode } from '../../core/execution/runner';
-import { Play, BookOpen, FileText, ChevronRight, Bookmark, Check } from 'lucide-react';
+import { Play, Bookmark } from 'lucide-react';
 
 export const ProblemWorkspace: React.FC = () => {
   const {

@@ -1,7 +1,6 @@
 import React, { useState, useEffect, useRef } from 'react';
-import { Play, Pause, ChevronRight, ChevronLeft, RotateCcw, Undo, Redo, Download, Upload, Plus, Trash2, Search, Sliders } from 'lucide-react';
-import { useStore } from '../../store/useStore';
-import { motion, AnimatePresence } from 'framer-motion';
+import { Play, Pause, ChevronRight, ChevronLeft, RotateCcw, Undo, Redo, Download, Upload, Plus } from 'lucide-react';
+import { motion } from 'framer-motion';
 
 // Types of DS supported
 type DSType = 'array' | 'linkedlist' | 'bst' | 'hashmap' | 'graph';
@@ -15,7 +14,6 @@ interface PlaygroundStep {
 }
 
 export const DSPlayground: React.FC = () => {
-  const { theme } = useStore();
   const [dsType, setDsType] = useState<DSType>('bst');
   
   // Data Structure States
@@ -52,7 +50,7 @@ export const DSPlayground: React.FC = () => {
   const [steps, setSteps] = useState<PlaygroundStep[]>([]);
   const [stepIdx, setStepIdx] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
-  const [playbackSpeed, setPlaybackSpeed] = useState(500);
+  const [playbackSpeed] = useState(500);
 
   // Undo/Redo Snapshot Stacks
   const [undoStack, setUndoStack] = useState<any[]>([]);
@@ -61,7 +59,6 @@ export const DSPlayground: React.FC = () => {
   // Input states
   const [inputValue, setInputValue] = useState<string>('');
   const [inputKey, setInputKey] = useState<string>('');
-  const [searchTarget, setSearchTarget] = useState<string>('');
 
   // SVG Pan/Zoom state
   const svgRef = useRef<SVGSVGElement>(null);
@@ -716,7 +713,7 @@ export const DSPlayground: React.FC = () => {
           {/* Linked List View */}
           {dsType === 'linkedlist' && (
             <div style={{ height: '100%', display: 'flex', justifyContent: 'center', alignItems: 'center', gap: '30px', padding: '40px', overflowX: 'auto' }}>
-              {listData.map((node, idx) => {
+              {listData.map((node) => {
                 const isNodeActive = activeStep?.activeNodes.includes(node.id);
                 return (
                   <React.Fragment key={node.id}>

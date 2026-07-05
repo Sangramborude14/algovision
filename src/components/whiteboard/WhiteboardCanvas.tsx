@@ -1,5 +1,5 @@
 import React, { useState, useRef, useEffect } from 'react';
-import { Pencil, Square, Circle as CircleIcon, ArrowRight, Type, Move, Download, Save, Trash2, RotateCcw } from 'lucide-react';
+import { Pencil, Square, Circle as CircleIcon, ArrowRight, Type, Move, Download, Save, RotateCcw } from 'lucide-react';
 import { useStore } from '../../store/useStore';
 
 interface WhiteboardElement {

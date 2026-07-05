@@ -49,3 +49,41 @@ export interface ExecutionStep {
     matrixCells: { row: number; col: number; state: 'read' | 'write' | 'active' }[];
   };
 }
+
+export interface Problem {
+  id: string;
+  title: string;
+  difficulty: 'Easy' | 'Medium' | 'Hard';
+  category: string;
+  description: string;
+  constraints: string[];
+  inputExample: string;
+  outputExample: string;
+  timeComplexity: string;
+  spaceComplexity: string;
+  hints: string[];
+  starterCode: Record<string, string>;
+  solutionCode: string; // The instrumentable JS solution
+}
+
+export interface Note {
+  problemId: string;
+  content: string;
+  updatedAt: string;
+}
+
+export interface Whiteboard {
+  id: string;
+  title: string;
+  elements: any[];
+  updatedAt: string;
+}
+
+export interface Submission {
+  id: string;
+  problemId: string;
+  code: string;
+  language: string;
+  status: 'Accepted' | 'Failed';
+  timestamp: string;
+}

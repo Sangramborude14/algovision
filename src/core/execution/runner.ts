@@ -1,4 +1,4 @@
-import { ExecutionStep, TraceEvent, CallStackFrame } from './types';
+import type { ExecutionStep, TraceEvent, CallStackFrame } from './types';
 
 class Tracer {
   public steps: ExecutionStep[] = [];
@@ -153,7 +153,7 @@ class Tracer {
     const nodeName = obj ? (obj.val !== undefined ? `Node(${obj.val})` : 'Node') : 'null';
     const valName = val ? (val.val !== undefined ? `Node(${val.val})` : String(val)) : 'null';
 
-    const highlights = {
+    const highlights: any = {
       nodes: obj && obj._id ? [obj._id] : []
     };
 

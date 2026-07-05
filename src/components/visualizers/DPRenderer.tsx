@@ -1,5 +1,5 @@
 import React from 'react';
-import { ExecutionStep } from '../../core/execution/types';
+import type { ExecutionStep } from '../../core/execution/types';
 
 interface DPRendererProps {
   step: ExecutionStep | null;
@@ -35,6 +35,8 @@ export const DPRenderer: React.FC<DPRendererProps> = ({ step }) => {
   }
 
   const is2D = Array.isArray(dpTable[0]);
+  const table2D = dpTable as any[][];
+  const table1D = dpTable as any[];
   
   // Extract active memoization coordinates from trace event
   let memoizedRow = -1;
@@ -72,13 +74,13 @@ export const DPRenderer: React.FC<DPRendererProps> = ({ step }) => {
               <thead>
                 <tr>
                   <th style={{ border: '1px solid var(--glass-border)', padding: '8px 12px', background: 'var(--bg-secondary)', fontSize: '12px', color: 'var(--text-muted)' }}>r \ c</th>
-                  {(dpTable as any[][])[0].map((_, colIdx) => (
+                  {table2D[0].map((_, colIdx) => (
                     <th key={colIdx} style={{ border: '1px solid var(--glass-border)', padding: '8px 12px', background: 'var(--bg-secondary)', fontSize: '12px', color: 'var(--text-muted)' }}>{colIdx}</th>
                   ))}
                 </tr>
               </thead>
               <tbody>
-                {(dpTable as any[][]).map((row, rowIdx) => (
+                {table2D.map((row, rowIdx) => (
                   <tr key={rowIdx}>
                     <td style={{ border: '1px solid var(--glass-border)', padding: '8px 12px', background: 'var(--bg-secondary)', fontSize: '12px', color: 'var(--text-muted)', fontWeight: 'bold', textAlign: 'center' }}>{rowIdx}</td>
                     {row.map((cell, colIdx) => {
@@ -121,7 +123,7 @@ export const DPRenderer: React.FC<DPRendererProps> = ({ step }) => {
             // Render 1D DP Table
             <div style={{ display: 'flex', flexDirection: 'column', gap: '8px' }}>
               <div style={{ display: 'flex', border: '1px solid var(--glass-border)', borderRadius: '8px', overflow: 'hidden' }}>
-                {dpTable.map((cell: any, idx: number) => {
+                {table1D.map((cell: any, idx: number) => {
                   const isMemoized = idx === memoizedRow;
                   const hasVal = cell !== null && cell !== undefined && cell !== 0;
 
@@ -133,7 +135,7 @@ export const DPRenderer: React.FC<DPRendererProps> = ({ step }) => {
                         flexDirection: 'column',
                         width: '56px',
                         height: '60px',
-                        borderRight: idx < dpTable.length - 1 ? '1px solid var(--glass-border)' : 'none',
+                        borderRight: idx < table1D.length - 1 ? '1px solid var(--glass-border)' : 'none',
                         background: isMemoized
                           ? 'rgba(16, 185, 129, 0.2)'
                           : hasVal

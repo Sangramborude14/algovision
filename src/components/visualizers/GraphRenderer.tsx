@@ -1,5 +1,5 @@
-import React, { useState, useRef, useEffect } from 'react';
-import { ExecutionStep } from '../../core/execution/types';
+import React, { useState, useRef } from 'react';
+import type { ExecutionStep } from '../../core/execution/types';
 
 interface GraphRendererProps {
   step: ExecutionStep | null;
@@ -65,15 +65,16 @@ export const GraphRenderer: React.FC<GraphRendererProps> = ({ step }) => {
   if (gridVar) {
     const activeCells = step.highlights?.matrixCells || [];
     const activeNodes = step.highlights?.nodes || []; // IDs of nodes or coordinates like "r,c"
+    const activeGrid = gridVar as any[][];
 
     return (
       <div style={{ height: '100%', padding: '24px', display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', background: '#0e0f17', gap: '16px' }}>
         <h4 style={{ fontSize: '13px', color: 'var(--text-secondary)' }}>
           Grid Graph: <span style={{ color: 'var(--accent-cyan)' }}>{gridVarName}</span>
         </h4>
-        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${gridVar[0].length}, 48px)`, gap: '6px', padding: '16px', background: 'rgba(255,255,255,0.02)', borderRadius: '12px', border: '1px solid var(--glass-border)' }}>
-          {gridVar.map((row, rIdx) =>
-            row.map((cell, cIdx) => {
+        <div style={{ display: 'grid', gridTemplateColumns: `repeat(${activeGrid[0].length}, 48px)`, gap: '6px', padding: '16px', background: 'rgba(255,255,255,0.02)', borderRadius: '12px', border: '1px solid var(--glass-border)' }}>
+          {activeGrid.map((row: any[], rIdx: number) =>
+            row.map((cell: any, cIdx: number) => {
               const cellStr = String(cell);
               const cellCoordId = `${rIdx},${cIdx}`;
               

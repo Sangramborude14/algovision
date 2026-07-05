@@ -1,6 +1,5 @@
 import { create } from 'zustand';
-import { ExecutionStep } from '../core/execution/types';
-import { Problem } from '../../server/src/db';
+import type { ExecutionStep, Problem } from '../core/execution/types';
 
 export type ActivePage = 'home' | 'visualizer' | 'playground' | 'whiteboard' | 'bookmarks' | 'history';
 
